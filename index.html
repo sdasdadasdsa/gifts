@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a040e">
+<meta name="description" content="Omad Shou uslubidagi sovg‘a rasmiylashtirish sahifasi.">
+<title>OMAD SHOU — Sovg‘ani rasmiylashtirish</title>
+<style>
+:root{
+  --gold1:#fff1b1;
+  --gold2:#ffd25d;
+  --gold3:#f0a127;
+  --white:#fffdf7;
+  --muted:#f5c6ce;
+  --line:rgba(255,220,160,.18);
+  --shadow:0 20px 46px rgba(28,0,6,.55);
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+html{background:#360208}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--white);
+  overflow-x:hidden;
+  isolation:isolate;
+  background:#360208;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:url("assets/new-year-background-red.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe08e;outline-offset:3px}
+
+.page{position:relative;max-width:580px;margin:0 auto;padding:56px 18px 40px;z-index:2}
+.header{display:flex;justify-content:center;align-items:center;margin:0 0 14px}
+.logo-wrap{text-align:center;width:min(100%,530px)}
+.logo-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:18px;filter:drop-shadow(0 12px 18px rgba(35,0,5,.55))}
+.main{display:block}
+.card{position:relative;border-radius:30px;box-shadow:var(--shadow);overflow:hidden}
+
+/* Red festive card */
+.form-card{
+  isolation:isolate;
+  width:100%;
+  padding:30px 28px;
+  border:2px solid rgba(255,212,112,.78);
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(235,52,78,.28),transparent 45%),
+    linear-gradient(164deg,#6b0816 0%,#4f0510 40%,#38030b 78%,#260106 100%);
+  box-shadow:0 18px 46px rgba(25,0,4,.58),inset 0 0 0 1px rgba(255,236,179,.09);
+}
+.form-card::before{
+  content:"";position:absolute;inset:9px;z-index:-1;
+  border:1px solid rgba(255,218,145,.2);
+  border-radius:21px;pointer-events:none;
+}
+.form-card::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:280px;height:160px;right:-135px;top:-100px;transform:rotate(-22deg);
+  background:radial-gradient(ellipse,rgba(255,201,94,.18),transparent 70%);
+}
+
+.form-top{margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.form-kicker{
+  display:inline-flex;align-items:center;gap:5px;
+  width:max-content;max-width:100%;
+  padding:7px 12px;border-radius:999px;
+  color:#ffe7a5;font-weight:900;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(180deg,rgba(68,4,13,.9),rgba(90,7,19,.75));
+  border:1px solid rgba(248,195,80,.55);
+  box-shadow:0 2px 12px rgba(25,0,4,.3),inset 0 1px rgba(255,255,255,.1);
+}
+.step-badge{
+  font-size:11px;font-weight:900;color:#ffd982;
+  background:rgba(40,2,8,.75);
+  padding:6px 11px;border-radius:999px;
+  border:1px solid rgba(255,212,112,.35);
+}
+.form-title{
+  font-size:clamp(27px,5vw,38px);line-height:1.12;letter-spacing:-.04em;
+  font-weight:900;color:#fff4db;text-shadow:0 2px 8px rgba(0,0,0,.22);
+  margin:7px 0 8px;
+}
+.form-title em{
+  font-style:normal;
+  color:#ffdc85;
+  background:linear-gradient(180deg,#fff0b5,#ffd171 75%,#eaae4c);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.form-desc{color:#f3c6cd;margin:0 0 24px;font-size:13.5px;line-height:1.55}
+.fields{display:grid;grid-template-columns:1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:800;color:#fff7ef}
+.field label span{color:#ffe08c}
+.field input{
+  width:100%;height:54px;border-radius:15px;
+  border:1px solid rgba(244,164,176,.45);
+  background:linear-gradient(180deg,rgba(46,3,10,.92),rgba(38,2,8,.96));
+  box-shadow:inset 0 2px 5px rgba(15,0,2,.35);
+  color:#fffaf0;padding:0 16px;font-size:14.5px;outline:none;
+  transition:border-color .16s,box-shadow .16s,background .16s;
+  appearance:none;
+}
+.field input::placeholder{color:#c78e97}
+.field input:hover{border-color:rgba(255,222,153,.7)}
+.field input:focus{
+  border-color:#ffdb82;
+  box-shadow:0 0 0 3px rgba(255,212,109,.2),inset 0 1px 4px rgba(0,0,0,.3),0 0 16px rgba(255,197,75,.18);
+}
+
+.submit{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  width:100%;min-height:62px;border-radius:17px;margin-top:26px;
+  border:1px solid #ffe6a0;
+  background:linear-gradient(180deg,#fff5c8 0%,#ffe58c 30%,#f6ca5d 62%,#e6a630 100%);
+  color:#5c2805;font-size:18px;font-weight:950;letter-spacing:.03em;text-transform:uppercase;
+  text-shadow:0 1px rgba(255,255,255,.58);
+  box-shadow:0 5px 0 #9b5b12,0 13px 23px rgba(20,0,3,.35),inset 0 1px 0 rgba(255,255,255,.85);
+  transition:transform .16s,filter .16s;
+}
+.submit::before{
+  content:"";position:absolute;left:2%;right:2%;top:2px;height:44%;
+  border-radius:15px 15px 45% 45%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));
+  z-index:-1;
+}
+.submit:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.submit:active{transform:translateY(3px);box-shadow:0 2px 0 #9b5b12,0 7px 15px rgba(20,0,3,.28)}
+
+.success-ribbon{
+  display:inline-block;padding:8px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#ff4d67,#b80d29);
+  border:1px solid rgba(255,218,140,.55);
+  box-shadow:0 4px 0 #6e0617;
+  color:#fff6d5;font-size:11px;font-weight:1000;letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* Step states */
+[hidden]{display:none!important}
+
+.welcome{
+  display:flex;min-height:415px;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:16px 6px;animation:showup .4s ease both;
+}
+.welcome-icon{
+  display:grid;place-items:center;width:112px;height:112px;margin:26px 0 15px;border-radius:50%;
+  border:4px solid #ffeea9;
+  background:radial-gradient(circle at 33% 22%,#ff5972,#b50924 78%);
+  color:#fff6d6;font-size:66px;font-weight:900;line-height:1;
+  box-shadow:0 0 0 11px rgba(255,95,118,.15),0 10px 30px rgba(35,0,5,.65),0 0 29px rgba(255,190,85,.32);
+}
+.welcome h2{
+  font-size:clamp(31px,7vw,43px);margin:4px 0 12px;line-height:1.1;
+  color:#fff1b5;text-shadow:0 2px 0 #7a1b12;
+}
+.welcome p{
+  font-size:clamp(15px,3.8vw,18px);line-height:1.55;max-width:390px;margin:0 0 16px;color:#ffe6ea;
+}
+.welcome-next{width:min(100%,370px);margin-top:18px}
+
+/* Loading screen (without seconds) */
+.loading-screen{
+  display:flex;min-height:390px;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px 10px;animation:showup .4s ease both;
+}
+.spinner-wrap{
+  position:relative;width:124px;height:124px;margin:26px 0 22px;
+  display:grid;place-items:center;
+}
+.spinner-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:6px solid rgba(255,214,112,.2);
+  border-top-color:#ffd25d;
+  border-right-color:#ff4d67;
+  animation:spin 1s linear infinite;
+  box-shadow:0 0 28px rgba(255,195,75,.28);
+}
+.spinner-ring-inner{
+  position:absolute;inset:14px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.1);
+  border-bottom-color:#fff1b1;
+  animation:spinReverse 1.5s linear infinite;
+}
+.spinner-center-icon{
+  font-size:34px;
+  animation:pulseGift 1.4s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+@keyframes pulseGift{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+.loading-screen h2{
+  font-size:clamp(24px,5vw,32px);margin:0 0 10px;color:#fff4db;line-height:1.2;
+}
+.loading-screen p{
+  font-size:14.5px;color:#f5c6ce;max-width:360px;line-height:1.55;margin:0 0 22px;
+}
+.progress-track{
+  width:min(100%,340px);height:10px;border-radius:999px;
+  background:rgba(25,1,5,.8);border:1px solid rgba(255,212,112,.35);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#ff4d67,#ffd25d,#fff1b1);
+}
+
+/* Final Success screen */
+.success{
+  display:none;min-height:390px;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:16px 6px;
+}
+.success.is-visible{display:flex;animation:showup .55s ease both}
+@keyframes showup{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+
+.arrow-ring{
+  position:relative;width:168px;height:168px;border-radius:50%;display:grid;place-items:center;
+  margin:26px 0 22px;
+  background:radial-gradient(circle at 35% 24%,#ff6b81,#b80c27 78%);
+  border:4px solid #ffe49e;
+  box-shadow:0 0 0 14px rgba(255,89,114,.15),0 0 0 28px rgba(255,210,93,.08),0 18px 40px rgba(35,0,5,.65);
+  animation:pop .65s cubic-bezier(.15,1.4,.3,1) both;
+}
+@keyframes pop{from{transform:scale(.45) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
+.arrow-ring svg{width:92px;height:92px;filter:drop-shadow(0 4px 6px rgba(60,0,10,.55))}
+.success h2{
+  max-width:520px;font-size:clamp(26px,5vw,38px);line-height:1.12;
+  color:#fff6dc;margin:10px 0 10px;letter-spacing:-.03em;
+}
+.success p{
+  font-size:clamp(16px,2.2vw,19px);color:#ffdce2;max-width:410px;line-height:1.55;margin:4px 0 16px;
+}
+.summary-box{
+  width:100%;max-width:390px;margin-top:8px;padding:14px 16px;border-radius:16px;
+  background:rgba(36,2,8,.78);border:1px solid rgba(255,212,112,.38);
+  text-align:left;font-size:13px;color:#ffe8ec;line-height:1.65;
+}
+.summary-box strong{color:#ffd982}
+
+.footer{
+  text-align:center;color:rgba(255,214,221,.86);font-size:11px;line-height:1.6;
+  margin-top:18px;text-shadow:0 1px 5px #240004;
+}
+
+@media(max-width:760px){
+  .page{padding:48px 12px 28px}
+  .header{margin-bottom:8px}
+  .form-card{padding:23px 19px}
+  .fields{gap:16px}
+  .success,.loading-screen{min-height:360px}
+  .welcome{min-height:360px;padding:10px 4px}
+  .welcome-icon{width:98px;height:98px;font-size:56px;margin:22px 0 16px}
+  .welcome-next{min-height:58px}
+}
+@media(max-width:430px){
+  .page{padding:42px 12px 28px}
+  .form-card{padding:24px 17px}
+  .form-card::before{inset:7px;border-radius:22px}
+  .logo-wrap{width:100%}
+  .form-title{font-size:clamp(25px,6.2vw,32px)}
+  .form-desc{font-size:12.5px}
+  .field label{font-size:12px}
+  .field input{height:50px;font-size:14px}
+  .submit{font-size:17px;min-height:58px}
+  .arrow-ring{width:142px;height:142px}
+  .arrow-ring svg{width:78px;height:78px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="logo-wrap">
+      <img class="logo-image" src="assets/omad-shou-header-red.png" alt="OMAD SHOU — YANGI YIL SOVG‘ALARI">
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card form-card" aria-labelledby="form-title">
+
+      <!-- ЭКРАН 1: Приветствие -->
+      <div class="welcome" id="welcomePage" aria-labelledby="welcomeTitle">
+        <span class="success-ribbon">🎁 OMAD SHOU</span>
+        <div class="welcome-icon" aria-hidden="true">🎁</div>
+        <h2 id="welcomeTitle">Xush kelibsiz!</h2>
+        <p>Sovg‘ani rasmiylashtirish uchun avval ism va familiyangizni, so‘ngra yetkazib berish manzilingizni kiriting.</p>
+        <button type="button" class="submit welcome-next" id="continueBtn">DAVOM ETISH <span aria-hidden="true">➜</span></button>
+      </div>
+
+      <!-- ЭКРАН 2 (Этап 1): Имя и Фамилия в 2 отдельных строках -->
+      <div id="step1Page" hidden>
+        <div class="form-top">
+          <span class="form-kicker">🎁 SOVG‘ANI QABUL QILISH</span>
+          <span class="step-badge">1 / 2-bosqich</span>
+        </div>
+        <h2 class="form-title" id="form-title">Shaxsiy <em>ma’lumotlar</em></h2>
+        <p class="form-desc">Sovg‘a egasini tasdiqlash uchun ismingiz va familiyangizni alohida kiriting.</p>
+        <form id="step1Form" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="firstName">Ism <span>*</span></label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="80" placeholder="Masalan: Alisher" required>
+            </div>
+            <div class="field">
+              <label for="lastName">Familiya <span>*</span></label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="80" placeholder="Masalan: Valiyev" required>
+            </div>
+          </div>
+          <button class="submit" type="submit">DAVOM ETISH <span aria-hidden="true">➜</span></button>
+        </form>
+      </div>
+
+      <!-- ЭКРАН 3: Загрузка 20 секунд (без отображения секунд) -->
+      <div class="loading-screen" id="loadingPage" hidden aria-live="polite">
+        <span class="success-ribbon">⏳ TEKSHIRILMOQDA</span>
+        <div class="spinner-wrap" aria-hidden="true">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring-inner"></div>
+          <span class="spinner-center-icon">🎁</span>
+        </div>
+        <h2>Yuklanmoqda, iltimos kuting...</h2>
+        <p>Ma’lumotlaringiz tizimda tekshirilmoqda. Sahifani yopmang.</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- ЭКРАН 4 (Этап 2): Адрес доставки -->
+      <div id="step2Page" hidden>
+        <div class="form-top">
+          <span class="form-kicker">📍 MANZIL</span>
+          <span class="step-badge">2 / 2-bosqich</span>
+        </div>
+        <h2 class="form-title">Manzilingizni <em>kiriting</em></h2>
+        <p class="form-desc">Iltimos, manzilingizni kiriting.</p>
+        <form id="step2Form" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="address">Manzilingizni kiriting <span>*</span></label>
+              <input id="address" name="address" type="text" autocomplete="street-address" maxlength="250" placeholder="Viloyat, shahar/tuman, ko‘cha, uy" required>
+            </div>
+          </div>
+          <button class="submit" type="submit">TASDIQLASH <span aria-hidden="true">➜</span></button>
+        </form>
+      </div>
+
+      <!-- ЭКРАН 5: Финальное подтверждение -->
+      <div class="success" id="successPage" aria-live="polite" role="status">
+        <span class="success-ribbon">✅ OMAD SHOU</span>
+        <div class="arrow-ring" aria-hidden="true">
+          <svg viewBox="0 0 110 110" fill="none">
+            <path d="M24 58L45 79L86 34" stroke="#fff7dc" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Barcha ma’lumotlar yuborildi!</h2>
+        <p>Natijalar e’lon qilinishini kuting, g‘olib bo‘lgan taqdiringizda siz bilan bog‘lanamiz.</p>
+        <div class="summary-box" id="summaryBox"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">OMAD SHOU · Yangi yil sovg‘asini qabul qilish shakli</footer>
+</div>
+
+<script>
+'use strict';
+
+const welcomePage = document.getElementById('welcomePage');
+const step1Page = document.getElementById('step1Page');
+const loadingPage = document.getElementById('loadingPage');
+const step2Page = document.getElementById('step2Page');
+const successPage = document.getElementById('successPage');
+
+const step1Form = document.getElementById('step1Form');
+const step2Form = document.getElementById('step2Form');
+const firstNameInput = document.getElementById('firstName');
+const lastNameInput = document.getElementById('lastName');
+const addressInput = document.getElementById('address');
+
+const progressFill = document.getElementById('progressFill');
+const summaryBox = document.getElementById('summaryBox');
+
+let savedFirstName = '';
+let savedLastName = '';
+
+// Переход с приветствия на 1-й этап (Имя и Фамилия)
+document.getElementById('continueBtn').addEventListener('click', () => {
+  welcomePage.hidden = true;
+  step1Page.hidden = false;
+  firstNameInput.focus({ preventScroll: true });
+});
+
+// Отправка 1-го этапа -> 20-секундная загрузка (без секунд) -> 2-й этап (Адрес)
+step1Form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!step1Form.checkValidity()) {
+    step1Form.reportValidity();
+    return;
+  }
+
+  savedFirstName = firstNameInput.value.trim();
+  savedLastName = lastNameInput.value.trim();
+  step1Page.hidden = true;
+  loadingPage.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const totalSeconds = 20;
+  progressFill.style.transition = 'none';
+  progressFill.style.width = '0%';
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      progressFill.style.transition = `width ${totalSeconds}s linear`;
+      progressFill.style.width = '100%';
+    });
+  });
+
+  setTimeout(() => {
+    loadingPage.hidden = true;
+    step2Page.hidden = false;
+    addressInput.focus({ preventScroll: true });
+  }, totalSeconds * 1000);
+});
+
+// Отправка 2-го этапа -> Финальная табличка об отправке данных
+step2Form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!step2Form.checkValidity()) {
+    step2Form.reportValidity();
+    return;
+  }
+
+  const savedAddress = addressInput.value.trim();
+  step2Page.hidden = true;
+
+  summaryBox.innerHTML = `
+    <div><strong>Ism:</strong> ${escapeHtml(savedFirstName)}</div>
+    <div><strong>Familiya:</strong> ${escapeHtml(savedLastName)}</div>
+    <div><strong>Manzil:</strong> ${escapeHtml(savedAddress)}</div>
+  `;
+
+  successPage.classList.add('is-visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+</script>
+</body>
+</html>
